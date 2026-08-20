@@ -6,7 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // State
   let currentPage = 1; // 1-indexed (1 to 20)
-  let viewMode = window.innerWidth > 960 ? 'spread' : 'single'; // 'spread' (見開き) or 'single' (単ページ)
+  let viewMode = 'single'; // デフォルトは単ページ（16:9スライドに最適化）
   let zoomLevel = 1.0;
   let isDragging = false;
   let startX = 0, startY = 0;
