@@ -22,11 +22,8 @@
   --text-subtle: #64748b;
   --text-dark: #0f172a;
 
-  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color: rgba(255, 255, 255, 0.12);
   --border-color-hover: rgba(255, 255, 255, 0.25);
-
-  --shadow-book: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 0, 0, 0.5);
-  --shadow-page: 0 10px 30px rgba(0, 0, 0, 0.4);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -35,7 +32,7 @@
 
   --transition-fast: 0.15s ease;
   --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-page: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-page: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Reset & Base */
@@ -48,6 +45,7 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   font-family: var(--font-main);
   background-color: var(--bg-app);
@@ -61,6 +59,7 @@ html, body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
   position: relative;
   overflow: hidden;
@@ -70,21 +69,22 @@ html, body {
    1. Top Header Toolbar
    ========================================================================== */
 .ebook-header {
-  height: 58px;
+  height: 56px;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
   z-index: 100;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
 }
 
 .header-left, .header-center, .header-right {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 /* Brand & Title */
@@ -100,13 +100,13 @@ html, body {
 .brand-icon-box {
   background: linear-gradient(135deg, #1e3a8a, #2563eb);
   color: #fff;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1rem;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
 }
 
@@ -116,7 +116,7 @@ html, body {
 }
 
 .book-main-title {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -133,7 +133,7 @@ html, body {
   background: var(--bg-panel-light);
   border: 1px solid var(--border-color);
   color: var(--text-main);
-  padding: 0.4rem 0.75rem;
+  padding: 0.35rem 0.7rem;
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
   font-weight: 600;
@@ -158,8 +158,8 @@ html, body {
 }
 
 .btn-icon-only {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   justify-content: center;
 }
@@ -171,12 +171,12 @@ html, body {
   background: var(--bg-panel-light);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.25rem 0.5rem;
-  gap: 0.4rem;
+  padding: 0.2rem 0.45rem;
+  gap: 0.35rem;
 }
 
 .page-jump-input {
-  width: 38px;
+  width: 36px;
   background: transparent;
   border: 1px solid var(--border-color);
   border-radius: 4px;
@@ -185,7 +185,7 @@ html, body {
   font-family: var(--font-num);
   font-weight: 700;
   font-size: 0.85rem;
-  padding: 0.15rem 0;
+  padding: 0.1rem 0;
 }
 
 .page-jump-input:focus {
@@ -210,7 +210,7 @@ html, body {
   justify-content: center;
   overflow: hidden;
   background: radial-gradient(circle at center, #172033 0%, #090d16 100%);
-  padding: 1rem 3.5rem;
+  padding: 0.5rem 1rem;
 }
 
 /* Margin Hotspots (Left & Right Click/Hover) */
@@ -218,19 +218,19 @@ html, body {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 4.5rem;
+  width: 3.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 20;
   cursor: pointer;
-  opacity: 0.25;
+  opacity: 0.3;
   transition: opacity var(--transition-fast), background var(--transition-fast);
 }
 
 .nav-hotspot:hover {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .nav-hotspot.prev {
@@ -242,16 +242,16 @@ html, body {
 }
 
 .hotspot-arrow-btn {
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   transition: transform var(--transition-fast), background var(--transition-fast);
@@ -263,15 +263,14 @@ html, body {
   border-color: var(--accent-primary);
 }
 
-/* Book Container (3D Realistic Stage) */
+/* Book Stage Container */
 .book-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  height: 100%;
   transition: transform var(--transition-normal);
   transform-origin: center center;
 }
@@ -282,60 +281,79 @@ html, body {
   align-items: center;
   justify-content: center;
   position: relative;
-  border-radius: var(--radius-md);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  overflow: hidden;
-  background: #0f172a;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .book-page {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
+  display: inline-block;
+  line-height: 0;
+  margin: 0 auto;
 }
 
 .book-page-img {
   display: block;
-  max-height: calc(100vh - 180px);
+  max-height: calc(100dvh - 160px);
   max-width: min(90vw, 1150px);
   width: auto;
   height: auto;
   object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
   cursor: zoom-in;
 }
 
-/* Spread Mode (見開き: 左右のサイズを等分割して完全対称に整列) */
-.book-spread {
+/* Page Overlay Info Bar (ページ下部の情報表示) */
+.page-info-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  z-index: 10;
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  background: #0f172a;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-book);
-  position: relative;
-  overflow: hidden;
-  transition: all var(--transition-page);
-  max-height: calc(100vh - 180px);
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+  line-height: 1.4;
 }
 
-.book-spread .book-page {
-  flex: 1;
-  width: 50%;
+/* Spread Mode (見開き: 左右対称) */
+.book-spread {
   display: flex;
   align-items: center;
   justify-content: center;
   background: #0f172a;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  position: relative;
   overflow: hidden;
+  transition: all var(--transition-page);
+  max-height: calc(100dvh - 160px);
+}
+
+.book-spread .book-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
 }
 
 .book-spread .book-page-img {
-  max-height: calc(100vh - 180px);
-  max-width: min(45vw, 600px);
+  max-height: calc(100dvh - 160px);
+  max-width: min(45vw, 580px);
   width: auto;
   height: auto;
   object-fit: contain;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 /* Book Spine (本の背表紙・中央のリアルな綴じ目影) */
@@ -345,7 +363,7 @@ html, body {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 24px;
+  width: 20px;
   transform: translateX(-50%);
   background: linear-gradient(
     to right,
@@ -359,38 +377,10 @@ html, body {
   z-index: 10;
 }
 
-/* Page Overlay Info Bar (ページ下部の情報表示) */
-.page-info-tag {
-  position: absolute;
-  bottom: 0.75rem;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 700;
-  backdrop-filter: blur(6px);
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  pointer-events: none;
-}
-
-.book-page.left .page-info-tag {
-  left: 1rem;
-}
-
-.book-page.right .page-info-tag, .book-single .page-info-tag {
-  right: 1rem;
-}
-
 /* Zoomed Pan Container */
 .book-stage.zoomed {
   cursor: grab;
 }
-
 
 .book-stage.zoomed:active {
   cursor: grabbing;
@@ -400,29 +390,30 @@ html, body {
    3. Bottom Filmstrip / Thumbnails Bar (下部サムネイル・シークバー)
    ========================================================================== */
 .ebook-filmstrip {
-  height: 94px;
+  height: 84px;
   background: var(--bg-panel);
   border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  padding: 0 1rem;
+  padding: 0 0.75rem;
   position: relative;
   z-index: 90;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
 }
 
 .filmstrip-scroll-btn {
   background: var(--bg-panel-light);
   border: 1px solid var(--border-color);
   color: #fff;
-  width: 32px;
-  height: 64px;
+  width: 28px;
+  height: 56px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
   flex-shrink: 0;
   transition: all var(--transition-fast);
 }
@@ -436,9 +427,9 @@ html, body {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   overflow-x: auto;
-  padding: 0 0.75rem;
+  padding: 0 0.6rem;
   scrollbar-width: none;
   scroll-behavior: smooth;
 }
@@ -451,8 +442,8 @@ html, body {
 .thumb-item {
   position: relative;
   flex-shrink: 0;
-  width: 90px;
-  height: 64px;
+  width: 84px;
+  height: 56px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 2px solid transparent;
@@ -468,8 +459,8 @@ html, body {
 
 .thumb-item.active {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 12px var(--accent-primary);
-  transform: scale(1.06);
+  box-shadow: 0 0 10px var(--accent-primary);
+  transform: scale(1.05);
 }
 
 .thumb-img {
@@ -483,12 +474,12 @@ html, body {
   position: absolute;
   bottom: 2px;
   right: 2px;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.85);
   color: #fff;
   font-family: var(--font-num);
   font-size: 0.65rem;
   font-weight: 700;
-  padding: 0.1rem 0.35rem;
+  padding: 0.1rem 0.3rem;
   border-radius: 3px;
 }
 
@@ -510,7 +501,7 @@ html, body {
    ========================================================================== */
 .toc-drawer {
   position: absolute;
-  top: 58px;
+  top: 56px;
   left: 0;
   bottom: 0;
   width: 360px;
@@ -634,7 +625,7 @@ html, body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(9, 13, 22, 0.9);
+  background: rgba(9, 13, 22, 0.92);
   backdrop-filter: blur(12px);
   z-index: 200;
   display: none;
@@ -649,8 +640,8 @@ html, body {
 }
 
 .grid-modal-header {
-  height: 60px;
-  padding: 0 2rem;
+  height: 56px;
+  padding: 0 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -660,13 +651,13 @@ html, body {
 .grid-modal-body {
   flex: 1;
   overflow-y: auto;
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .all-pages-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -704,7 +695,7 @@ html, body {
 }
 
 .grid-card-content {
-  padding: 0.85rem;
+  padding: 0.75rem;
 }
 
 .grid-card-title {
@@ -723,13 +714,13 @@ html, body {
    ========================================================================== */
 .toast-msg {
   position: fixed;
-  bottom: 110px;
+  bottom: 95px;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: rgba(15, 23, 42, 0.95);
   border: 1px solid var(--border-color);
   color: #fff;
-  padding: 0.6rem 1.25rem;
+  padding: 0.5rem 1.25rem;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
   font-weight: 600;
@@ -752,51 +743,23 @@ html, body {
    Responsive & Mobile (iPhone / Smartphone / Tablet) Optimization
    ========================================================================== */
 @media (max-width: 960px) {
-  /* スマートフォン・携帯端末では常に単ページ表示を適用 */
   .book-spread {
     display: none !important;
   }
 
-  .book-single {
-    width: 100%;
-    max-width: 100%;
-    display: flex;
-    justify-content: center;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .book-page {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-  }
-
-  .book-page-img {
-    max-height: calc(100vh - 165px);
-    max-width: 100%;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: var(--radius-sm);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-  }
-
   .ebook-viewport {
-    padding: 0.5rem 0.75rem;
+    padding: 0.25rem 0.5rem;
   }
 
   .nav-hotspot {
-    width: 3rem;
+    width: 2.5rem;
   }
 
   .hotspot-arrow-btn {
-    width: 38px;
-    height: 38px;
-    font-size: 1rem;
-    opacity: 0.7;
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+    opacity: 0.6;
   }
 
   #viewModeBtn {
@@ -806,8 +769,8 @@ html, body {
 
 @media (max-width: 640px) {
   .ebook-header {
-    height: 52px;
-    padding: 0 0.75rem;
+    height: 50px;
+    padding: 0 0.5rem;
   }
 
   .book-sub-title {
@@ -815,18 +778,18 @@ html, body {
   }
 
   .book-main-title {
-    font-size: 0.85rem;
-    max-width: 140px;
+    font-size: 0.82rem;
+    max-width: 130px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .header-left, .header-center, .header-right {
-    gap: 0.35rem;
+    gap: 0.25rem;
   }
 
   .btn-tool {
-    padding: 0.35rem 0.5rem;
+    padding: 0.3rem 0.45rem;
     font-size: 0.75rem;
   }
 
@@ -835,25 +798,30 @@ html, body {
   }
 
   .ebook-filmstrip {
-    height: 74px;
-    padding: 0 0.5rem;
+    height: 70px;
+    padding: 0 0.4rem;
   }
 
   .filmstrip-scroll-btn {
-    width: 26px;
-    height: 52px;
-    font-size: 0.9rem;
+    width: 24px;
+    height: 48px;
+    font-size: 0.85rem;
   }
 
   .thumb-item {
-    width: 72px;
-    height: 52px;
+    width: 68px;
+    height: 48px;
+  }
+
+  .book-page-img {
+    max-height: calc(100dvh - 135px);
+    max-width: 96vw;
   }
 
   .page-info-tag {
-    bottom: 0.35rem;
-    font-size: 0.68rem;
-    padding: 0.2rem 0.5rem;
+    bottom: 5px;
+    right: 6px;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
   }
 }
-
