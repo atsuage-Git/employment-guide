@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高山市 産業雇用施策「20の資料 電子ブック（E-Book）」</title>
+  <meta name="description" content="高山市の産業人材育成・就労支援・雇用創出に関する20の施策資料を快適に閲覧できる電子ブックビューア。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/ebook.css">
+</head>
+<body>
+
+  <div class="ebook-app">
+
+    <!-- =========================================================================
+         1. Top Header Toolbar
+         ========================================================================= -->
+    <header class="ebook-header">
+      
+      <!-- Header Left: Brand & Table of Contents Toggle -->
+      <div class="header-left">
+        <a href="#" class="book-brand" title="高山市 電子ブック">
+          <div class="brand-icon-box">
+            <i class="bi bi-book-half"></i>
+          </div>
+          <div class="book-title-group">
+            <span class="book-main-title">高山市 産業雇用施策ガイド</span>
+            <span class="book-sub-title">20の資料 電子ブック（E-Book）</span>
+          </div>
+        </a>
+
+        <button id="tocToggleBtn" class="btn-tool" title="目次を開く (Mキー)">
+          <i class="bi bi-list-ul"></i> 目次
+        </button>
+      </div>
+
+      <!-- Header Center: Page Navigation & Spread/Single Toggle -->
+      <div class="header-center">
+        <button id="prevBtn" class="btn-tool btn-icon-only" title="前のページ (←キー)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="header-page-nav">
+          <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">PAGE</span>
+          <input type="text" id="pageNavInput" class="page-jump-input" value="1">
+          <span id="totalPagesLabel" class="total-pages-label">/ 20</span>
+        </div>
+
+        <button id="nextBtn" class="btn-tool btn-icon-only" title="次のページ (→キー)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <button id="viewModeBtn" class="btn-tool" title="見開き／単ページの切り替え">
+          <i class="bi bi-book-half"></i> 見開き表示
+        </button>
+      </div>
+
+      <!-- Header Right: Zoom, Grid Overview, Bookmark, Auto-play, Fullscreen -->
+      <div class="header-right">
+        
+        <!-- Zoom Controls -->
+        <div style="display: flex; align-items: center; gap: 0.25rem; background: var(--bg-panel-light); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.15rem 0.4rem;">
+          <button id="zoomOutBtn" class="btn-tool btn-icon-only" style="width: 28px; height: 28px; border: none; background: transparent;" title="縮小 (-キー)">
+            <i class="bi bi-dash-lg"></i>
+          </button>
+          <input type="range" id="zoomSlider" min="0.8" max="3.0" step="0.1" value="1.0" style="width: 70px; cursor: pointer;">
+          <button id="zoomInBtn" class="btn-tool btn-icon-only" style="width: 28px; height: 28px; border: none; background: transparent;" title="拡大 (+キー)">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+          <button id="zoomResetBtn" class="btn-tool btn-icon-only" style="width: 28px; height: 28px; border: none; background: transparent;" title="等倍リセット (0キー)">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+          <span id="zoomValText" style="font-family: var(--font-num); font-size: 0.75rem; color: var(--text-muted); min-width: 38px; text-align: center;">100%</span>
+        </div>
+
+        <button id="gridModalBtn" class="btn-tool" title="全ページ一覧 (Gキー)">
+          <i class="bi bi-grid-3x3-gap-fill"></i> 一覧
+        </button>
+
+        <button id="bookmarkBtn" class="btn-tool btn-icon-only" title="しおりを挟む (Bキー)">
+          <i class="bi bi-bookmark-star"></i>
+        </button>
+
+        <button id="autoPlayBtn" class="btn-tool" title="自動ページ送り">
+          <i class="bi bi-play-fill"></i> 自動送り
+        </button>
+
+        <button id="fullscreenBtn" class="btn-tool btn-icon-only" title="全画面表示 (Fキー)">
+          <i class="bi bi-fullscreen"></i>
+        </button>
+      </div>
+
+    </header>
+
+    <!-- =========================================================================
+         2. Main E-Book Viewport
+         ========================================================================= -->
+    <main class="ebook-viewport" id="ebookViewport">
+      
+      <!-- Margin Hotspots (Left: Prev, Right: Next) -->
+      <div class="nav-hotspot prev" id="hotspotPrev" title="前のページへ">
+        <div class="hotspot-arrow-btn">
+          <i class="bi bi-chevron-left"></i>
+        </div>
+      </div>
+
+      <!-- 3D Realistic Book Stage -->
+      <div class="book-stage" id="bookStage">
+        <!-- Rendered dynamically by js/ebook.js -->
+      </div>
+
+      <div class="nav-hotspot next" id="hotspotNext" title="次のページへ">
+        <div class="hotspot-arrow-btn">
+          <i class="bi bi-chevron-right"></i>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- =========================================================================
+         3. Bottom Filmstrip / Thumbnails Bar
+         ========================================================================= -->
+    <footer class="ebook-filmstrip" id="ebookFilmstrip">
+      <button id="filmstripPrevBtn" class="filmstrip-scroll-btn" title="サムネイルを左へスクロール">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="filmstrip-track" id="filmstripTrack">
+        <!-- Rendered dynamically by js/ebook.js -->
+      </div>
+
+      <button id="filmstripNextBtn" class="filmstrip-scroll-btn" title="サムネイルを右へスクロール">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </footer>
+
+    <!-- =========================================================================
+         4. Slide-out Table of Contents Drawer
+         ========================================================================= -->
+    <aside class="toc-drawer" id="tocDrawer" aria-label="電子ブック目次">
+      <div class="toc-header">
+        <div class="toc-header-title">
+          <i class="bi bi-list-ul" style="color: var(--accent-primary);"></i>
+          <span>施策目次アーカイブ (20)</span>
+        </div>
+        <button id="tocCloseBtn" class="btn-tool btn-icon-only" title="目次を閉じる">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="toc-search-box">
+        <input type="text" id="tocSearchInput" class="toc-search-input" placeholder="施策名・キーワードで検索...">
+      </div>
+
+      <div class="toc-list" id="tocList">
+        <!-- Rendered dynamically by js/ebook.js -->
+      </div>
+    </aside>
+
+    <!-- =========================================================================
+         5. Overview Grid Modal (全ページ鳥瞰グリッド)
+         ========================================================================= -->
+    <div class="modal-overlay" id="gridModal" role="dialog" aria-modal="true">
+      <div class="grid-modal-header">
+        <div style="font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="bi bi-grid-3x3-gap-fill" style="color: var(--accent-primary);"></i>
+          <span>全20ページ 一覧（鳥瞰ビュー）</span>
+        </div>
+        <button id="gridModalCloseBtn" class="btn-tool btn-icon-only" title="閉じる (Escキー)">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="grid-modal-body">
+        <div class="all-pages-grid" id="allPagesGrid">
+          <!-- Rendered dynamically by js/ebook.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Popup -->
+    <div class="toast-msg" id="toastMsg">
+      <i class="bi bi-info-circle-fill" style="color: #60a5fa;"></i>
+      <span id="toastText">通知メッセージ</span>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/bookData.js"></script>
+  <script src="js/ebook.js"></script>
+</body>
+</html>
